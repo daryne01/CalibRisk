@@ -109,6 +109,22 @@ The app's logic is in `app/core.py` (tested in `tests/test_app_core.py`); it cal
 package without modifying it. Assumptions the review needs (drift rate, repeatability, threshold)
 are shown and editable; none is read from a certificate.
 
+## Manuscript
+
+`paper/manuscript.md` is the single source. `paper/manuscript.tex` is generated from it, and the
+PDF is compiled by the CI workflow (artifact `manuscript-pdf`):
+
+```powershell
+python paper/build_tex.py
+```
+
+To compile locally, a LaTeX distribution is needed (for example `latexmk -pdf manuscript.tex` in
+`paper/`). The draft is not peer reviewed.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff).
+
 ## Licence
 
 Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

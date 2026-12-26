@@ -132,3 +132,11 @@ Phase 3 development comparison.
 - Environment: Streamlit 1.69.0, Plotly 7.3.0, pyarrow 18.1.0 (pyarrow 26 required NumPy 2; NumPy kept at 1.26.4).
 - The Streamlit install upgraded starlette (1.11.2) and uvicorn (0.58.0) in the global Python; fastapi 0.109 in that environment expects starlette < 0.36. Not yet resolved (disk full; a project virtual environment could not be created).
 - Environment fixed: project virtual environment `.venv` from pinned `requirements.txt` (101 tests pass in it; app runs from it). Global Python restored: streamlit, pydeck and pyarrow removed; starlette back to 0.35.1 for fastapi 0.109. uvicorn 0.58.0, plotly 7.3.0, protobuf 7.37.1 and watchdog 7.1.1 left in place (previous versions unknown; no conflicts).
+
+## 2026-12-26 — Phase 6 (manuscript build, citation, CI, release)
+
+- `paper/build_tex.py` generates `paper/manuscript.tex` from the Markdown (static checks: environments balanced, braces and math delimiters paired, no unmapped characters). No local LaTeX engine (installation not performed); the PDF is compiled by CI.
+- `CITATION.cff` (author name only; no affiliation or ORCID supplied).
+- `.github/workflows/ci.yml`: pinned install, lock check, 101 tests, manuscript build and PDF artifact. Not yet run on GitHub.
+- Release notes `docs/release_notes_v0.1.1.md`; annotated tag v0.1.1 created locally.
+- 101 tests pass in `.venv`; lock v1.0.2 valid.

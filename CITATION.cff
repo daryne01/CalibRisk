@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "CalibRisk: downstream prediction-risk-aware calibration scheduling (research software)"
+type: software
+authors:
+  - family-names: Bouadi
+    given-names: Daryne
+version: 0.1.1
+date-released: 2026-12-26
+license: Apache-2.0
+repository-code: "https://github.com/daryne01/CalibRisk"
+abstract: >-
+  Research software for studying whether the downstream machine-learning impact of instrument
+  error should influence verification scheduling. It contains a closed-loop simulator separating
+  verification, adjustment and replacement, a Kalman drift estimator, GUM-style uncertainty
+  budgets, conventional and risk-based scheduling policies, a pre-registered hash-locked
+  experiment, and a Streamlit app producing recommendations for human review. All bundled data
+  are synthetic.
+keywords:
+  - metrology
+  - measurement uncertainty
+  - calibration interval
+  - sensor drift
+  - industrial machine learning

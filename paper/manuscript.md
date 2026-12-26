@@ -1,13 +1,9 @@
 # Does downstream prediction sensitivity improve instrument verification scheduling? A closed-loop simulation study with uncertainty-aware baselines
 
-*Working title (revised from "CalibRisk: Downstream Prediction-Risk-Aware Calibration Scheduling for
-Industrial Machine Learning Systems"; see research/novelty_matrix.md). Final title to be fixed after
-the experiments.*
-
-**Draft v0.4 — 2026-12-26 — Phase 4.** All sections are drafted. Results (§6) are from the
+**Draft v0.5 — 2026-12-26 — Phase 6 (not peer reviewed).** All sections are drafted. Results (§6) are from the
 pre-registered test-seed runs under protocol lock v1.0. All data are synthetic.
 
-**Author:** [the project owner — name and affiliation to be supplied by the author; none invented]
+**Author:** Daryne Bouadi. Affiliation: [to be supplied by the author; none invented].
 
 ---
 
@@ -239,8 +235,8 @@ capabilities. CalibRisk's intended distinguishing elements are:
 
 ## 3. Problem formulation and metrological foundation
 
-*Draft v0.2 (Phase 2). The notation matches the implementation in `calibrisk/simulation/simulator.py`
-and `calibrisk/uncertainty/`.*
+The notation matches the implementation in `calibrisk/simulation/simulator.py` and
+`calibrisk/uncertainty/`.
 
 ### 3.1 Measurement model
 
@@ -337,8 +333,8 @@ The word *tolerance* is reserved for $\tau$; instrument limits are called MPE.
 
 ### 3.5 Drift estimation and decision risk
 
-*Draft v0.3 (Phase 3). Implemented in `calibrisk/drift/kalman.py`, `calibrisk/decisions/risk.py`
-and `calibrisk/decisions/risk_policies.py`.*
+Implemented in `calibrisk/drift/kalman.py`, `calibrisk/decisions/risk.py` and
+`calibrisk/decisions/risk_policies.py`.
 
 **Drift estimator.** For each instrument, the bias and drift rate $x=[b,\beta]^\top$ follow a
 local-linear-trend model with process-noise intensities $q_b$ and $q_\beta$. The state is observed

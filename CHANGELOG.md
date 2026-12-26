@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased — Phase 5 (Streamlit app)
+## Release v0.1.1 — 2026-12-26 (Phases 5–6; package code unchanged from 0.1.1)
+
+**Phase 6**
+
+- `paper/manuscript.tex` generated from `paper/manuscript.md` by `paper/build_tex.py`; PDF compiled in CI.
+- `CITATION.cff`; GitHub Actions workflow (`.github/workflows/ci.yml`): pinned install, protocol-lock
+  check, full test suite, manuscript build.
+- `requirements.txt` with the exact versions behind the frozen results.
+
+**Phase 5**
 
 - Added `app/streamlit_app.py` (seven pages) and `app/core.py` (testable logic), outside the locked
   package; the `calibrisk` package and lock v1.0.2 are unchanged.
