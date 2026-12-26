@@ -76,19 +76,24 @@ python experiments/phase3_dev_comparison.py
 
 ## Graphical interface (Streamlit app)
 
-Install the optional app dependencies, then start the app from the project folder. It opens at
-http://localhost:8501 and is reachable only from this computer.
+Use a project virtual environment, so the app's dependencies do not change other Python projects
+(Streamlit upgrades starlette and uvicorn). `requirements.txt` pins the exact versions used for the
+frozen results.
 
 ```powershell
-python -m pip install "streamlit>=1.30" "plotly>=5.18" "pyarrow>=14,<19"
+python -m venv .venv
 ```
 
 ```powershell
-python -m streamlit run app/streamlit_app.py --server.address localhost
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Use `pyarrow<19` while NumPy is 1.26 (the version the frozen results were produced with); newer
-pyarrow requires NumPy 2.
+```powershell
+.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py --server.address localhost
+```
+
+The app opens at http://localhost:8501 and is reachable only from this computer. pyarrow is pinned
+below 19 because newer pyarrow requires NumPy 2, and the results were produced with NumPy 1.26.4.
 
 | Page | What it does |
 |---|---|

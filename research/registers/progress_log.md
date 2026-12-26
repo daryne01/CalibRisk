@@ -131,3 +131,4 @@ Phase 3 development comparison.
 - 101 tests pass (11 new for the app). Lock v1.0.2 unchanged and valid.
 - Environment: Streamlit 1.69.0, Plotly 7.3.0, pyarrow 18.1.0 (pyarrow 26 required NumPy 2; NumPy kept at 1.26.4).
 - The Streamlit install upgraded starlette (1.11.2) and uvicorn (0.58.0) in the global Python; fastapi 0.109 in that environment expects starlette < 0.36. Not yet resolved (disk full; a project virtual environment could not be created).
+- Environment fixed: project virtual environment `.venv` from pinned `requirements.txt` (101 tests pass in it; app runs from it). Global Python restored: streamlit, pydeck and pyarrow removed; starlette back to 0.35.1 for fastapi 0.109. uvicorn 0.58.0, plotly 7.3.0, protobuf 7.37.1 and watchdog 7.1.1 left in place (previous versions unknown; no conflicts).
