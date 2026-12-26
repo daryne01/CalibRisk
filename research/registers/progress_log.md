@@ -124,3 +124,10 @@ relative to it) and made no difference under GBM. The downstream term did not he
 Phase 3 development comparison.
 
 **Manuscript.** Abstract, highlights, contributions, §6–9 written from the result files.
+
+## 2026-12-26 — Phase 5 (Streamlit app)
+
+- Seven-page app in `app/`; all pages exercised in a browser (overview, register, drift review, budget, simulation, comparison, results).
+- 101 tests pass (11 new for the app). Lock v1.0.2 unchanged and valid.
+- Environment: Streamlit 1.69.0, Plotly 7.3.0, pyarrow 18.1.0 (pyarrow 26 required NumPy 2; NumPy kept at 1.26.4).
+- The Streamlit install upgraded starlette (1.11.2) and uvicorn (0.58.0) in the global Python; fastapi 0.109 in that environment expects starlette < 0.36. Not yet resolved (disk full; a project virtual environment could not be created).

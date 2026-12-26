@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Phase 5 (Streamlit app)
+
+- Added `app/streamlit_app.py` (seven pages) and `app/core.py` (testable logic), outside the locked
+  package; the `calibrisk` package and lock v1.0.2 are unchanged.
+- Register drift review uses a Kalman prior suited to register data with unknown pre-history
+  (bias at first record within ±MPE) instead of the simulator's freshly-calibrated prior.
+- The app refuses test seeds (≥ 1000).
+- Added `tests/test_app_core.py` (11 tests).
+- Licence: Apache-2.0 (LICENSE, NOTICE).
+
 ## 0.1.1 — 2026-12-26 (post-Phase-4 bug fix; lock v1.0.1)
 
 - Fixed: `calibrisk simulate` refused model-dependent policies (`eloss`, `swh`, `oracle`). It now fits

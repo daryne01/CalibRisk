@@ -11,3 +11,4 @@ dist/
 Thumbs.db
 # raw third-party downloads are not redistributed (see research/dataset_review.md)
 datasets/raw/
+.claude/

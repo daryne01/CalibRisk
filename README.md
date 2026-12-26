@@ -3,7 +3,7 @@
 A research project on whether downstream ML prediction risk improves instrument verification and
 calibration scheduling.
 
-**Status: Phase 4 complete (version 0.1.1, 90 passing tests).** Pre-registered test-seed results are in `results/phase4/` (summary in `results/phase4/verdicts.json` and `paper/manuscript.md` §6). The main hypothesis, that the downstream-risk term improves scheduling (H4), was **not supported**. All data are synthetic; no real-world validation is claimed. No graphical interface yet (Phase 5).
+**Status: Phase 4 complete (version 0.1.1); Phase 5 app added; 101 passing tests.** Pre-registered test-seed results are in `results/phase4/` (summary in `results/phase4/verdicts.json` and `paper/manuscript.md` §6). The main hypothesis, that the downstream-risk term improves scheduling (H4), was **not supported**. All data are synthetic; no real-world validation is claimed. A Streamlit app is included (Phase 5; see "Graphical interface").
 
 ## Install and run (Windows / PowerShell, Python ≥ 3.10)
 
@@ -73,6 +73,36 @@ python experiments/phase3_dev_comparison.py
 - Nothing in this repository is certified.
 - No ISO/IEC 17025 compliance is claimed.
 - Any data labelled synthetic are synthetic.
+
+## Graphical interface (Streamlit app)
+
+Install the optional app dependencies, then start the app from the project folder. It opens at
+http://localhost:8501 and is reachable only from this computer.
+
+```powershell
+python -m pip install "streamlit>=1.30" "plotly>=5.18" "pyarrow>=14,<19"
+```
+
+```powershell
+python -m streamlit run app/streamlit_app.py --server.address localhost
+```
+
+Use `pyarrow<19` while NumPy is 1.26 (the version the frozen results were produced with); newer
+pyarrow requires NumPy 2.
+
+| Page | What it does |
+|---|---|
+| Overview | Purpose, disclaimer, register summary, main study finding |
+| Instrument register | Upload a JSON/CSV register or use the synthetic sample; validation issues and information gaps |
+| Drift & risk review | Kalman drift estimate from as-found history, P(\|bias\| > MPE) over a look-ahead, interval check; suggestions for human review |
+| Uncertainty budget | GUM budget of a corrected reading from stated values and user inputs; combined and expanded uncertainty |
+| Simulation explorer | One closed-loop run of any policy on the synthetic plant (development seeds only) |
+| Policy comparison | Several policies on a few development seeds |
+| Study results | The pre-registered Phase 4 verdicts and H4 tables, read from `results/phase4/` |
+
+The app's logic is in `app/core.py` (tested in `tests/test_app_core.py`); it calls the `calibrisk`
+package without modifying it. Assumptions the review needs (drift rate, repeatability, threshold)
+are shown and editable; none is read from a certificate.
 
 ## Licence
 
