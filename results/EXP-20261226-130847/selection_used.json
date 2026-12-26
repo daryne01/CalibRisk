@@ -1,0 +1,11 @@
+{
+  "eloss:60": "eloss",
+  "eloss:60:0": "eloss_inst",
+  "fixed:90": "fixed",
+  "icheck:30:0.7": "icheck",
+  "oracle:30": "oracle",
+  "rinst:0.05:14": "rinst",
+  "staircase:90": "staircase",
+  "swh:0.05:14": "swh",
+  "ttd:30": "ttd"
+}

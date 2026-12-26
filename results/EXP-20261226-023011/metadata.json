@@ -1,0 +1,36 @@
+{
+  "experiment_id": "EXP-20261226-023011",
+  "label": "Phase-3 runner check",
+  "seed_set": "dev",
+  "seeds": [
+    0,
+    1
+  ],
+  "policies": [
+    "fixed:90",
+    "eloss:30",
+    "eloss:30:0",
+    "oracle:30",
+    "rinst:0.1:30:red"
+  ],
+  "models": [
+    "ridge",
+    "gbm"
+  ],
+  "config_file": "configs/scenario_ad_default.yaml",
+  "config_hash": "d0c6f8d6ce08",
+  "overrides": {},
+  "started_utc": "2026-12-26T02:30:11.977383+00:00",
+  "wall_seconds": 12.706119899987243,
+  "environment": {
+    "calibrisk": "0.0.3.dev0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "pandas": "2.2.0",
+    "sklearn": "1.4.0",
+    "git_commit": null
+  },
+  "status": "PRELIMINARY - development seeds, protocol not frozen; not hypothesis evidence"
+}

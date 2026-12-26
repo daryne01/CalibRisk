@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+# raw third-party downloads are not redistributed (see research/dataset_review.md)
+datasets/raw/

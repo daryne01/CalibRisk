@@ -1,0 +1,44 @@
+{
+  "_notice": "SYNTHETIC DEMONSTRATION DATA. These records were invented for software demonstration. They are not calibration certificates, do not describe real instruments, and carry no metrological traceability.",
+  "instruments": [
+    {
+      "instrument_id": "TT-101", "instrument_type": "Pt100 RTD with 4-20 mA transmitter (illustrative)",
+      "quantity": "digester temperature", "unit": "degC", "range_min": 0, "range_max": 60,
+      "resolution": 0.1, "mpe": 0.5, "max_review_interval_days": 365, "criticality": "high",
+      "provenance": "SYNTHETIC", "last_calibration": "2026-06-01T09:00:00+00:00",
+      "standard_uncertainty": 0.06, "expanded_uncertainty": 0.12, "coverage_factor": 2,
+      "operating_environment": "outdoor digester wall, 0-35 degC ambient (illustrative)",
+      "reference_info": "SYNTHETIC: dry-block calibrator, stated u = 0.05 degC (not a real certificate)",
+      "history": [
+        {"timestamp": "2025-06-02T09:00:00+00:00", "event_type": "verification", "as_found_error": 0.12,
+         "reference_value": 37.0, "reference_standard_uncertainty": 0.05, "provenance": "SYNTHETIC"},
+        {"timestamp": "2025-12-01T09:00:00+00:00", "event_type": "verification", "as_found_error": 0.27,
+         "reference_value": 37.0, "reference_standard_uncertainty": 0.05, "provenance": "SYNTHETIC"},
+        {"timestamp": "2026-06-01T09:00:00+00:00", "event_type": "adjustment", "as_found_error": 0.41,
+         "as_left_error": 0.03, "reference_value": 37.0, "reference_standard_uncertainty": 0.05,
+         "provenance": "SYNTHETIC"}
+      ]
+    },
+    {
+      "instrument_id": "AT-201", "instrument_type": "glass pH electrode (illustrative)",
+      "quantity": "digester pH", "unit": "pH", "range_min": 0, "range_max": 14,
+      "resolution": 0.01, "mpe": 0.1, "max_review_interval_days": 180, "criticality": "high",
+      "provenance": "SYNTHETIC", "last_calibration": "2026-10-15T09:00:00+00:00",
+      "standard_uncertainty": 0.02, "expanded_uncertainty": 0.04, "coverage_factor": 2,
+      "reference_info": "SYNTHETIC: two-point buffer check pH 7/4, stated u = 0.015",
+      "history": [
+        {"timestamp": "2026-07-15T09:00:00+00:00", "event_type": "adjustment", "as_found_error": -0.08,
+         "as_left_error": 0.01, "reference_standard_uncertainty": 0.015, "provenance": "SYNTHETIC"},
+        {"timestamp": "2026-10-15T09:00:00+00:00", "event_type": "adjustment", "as_found_error": -0.11,
+         "as_left_error": -0.01, "reference_standard_uncertainty": 0.015, "provenance": "SYNTHETIC"}
+      ]
+    },
+    {
+      "instrument_id": "FT-301", "instrument_type": "electromagnetic flowmeter (illustrative)",
+      "quantity": "feed volumetric flow", "unit": "m3/d", "range_min": 0, "range_max": 300,
+      "resolution": 0.1, "mpe": 2.0, "max_review_interval_days": 365, "criticality": "medium",
+      "provenance": "SYNTHETIC", "last_calibration": null,
+      "history": []
+    }
+  ]
+}

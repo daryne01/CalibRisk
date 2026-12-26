@@ -1,0 +1,79 @@
+# CalibRisk
+
+A research project on whether downstream ML prediction risk improves instrument verification and
+calibration scheduling.
+
+**Status: Phase 4 complete (version 0.1.1, 90 passing tests).** Pre-registered test-seed results are in `results/phase4/` (summary in `results/phase4/verdicts.json` and `paper/manuscript.md` §6). The main hypothesis, that the downstream-risk term improves scheduling (H4), was **not supported**. All data are synthetic; no real-world validation is claimed. No graphical interface yet (Phase 5).
+
+## Install and run (Windows / PowerShell, Python ≥ 3.10)
+
+The commands use dependencies already present: numpy, scipy, pandas, scikit-learn, PyYAML, pytest.
+
+```powershell
+cd calibrisk
+```
+
+```powershell
+python -m pytest
+```
+
+```powershell
+python -m calibrisk validate-register datasets/synthetic_sample_register.json
+```
+
+```powershell
+python -m calibrisk simulate --config configs/scenario_ad_default.yaml --seed 0 --policy icheck:14
+```
+
+```powershell
+python -m calibrisk bench --config configs/scenario_ad_default.yaml --seeds 0-29 --policies never fixed:90 staircase:90 icheck:14 --models ridge gbm --label smoke
+```
+
+**Policy specifications**
+
+| Spec | Policy |
+|---|---|
+| `never` | No verification (diagnostic only) |
+| `fixed:<days>` | Fixed calendar interval |
+| `staircase:<days>` | ILAC-G24 Method 1 |
+| `icheck:<days>[:g]` | ILAC-G24 Method 4 (intermediate checks) |
+| `ttd:<margin>` | Policy 4 / ablation B: Kalman point forecast of crossing time |
+| `rinst:<p>:<h>` | Policy 5 / ablation C: instrument risk over a look-ahead |
+| `swh:<p>:<h>` | Ablation D: sensitivity-weighted heuristic |
+| `eloss:<h>[:cpred[:defer]]` | Policy 6 / E: expected loss (`cpred` = 0 gives the circularity check) |
+| `oracle:<h>` | Undeployable reference with ground-truth access |
+| `…:red` suffix | Adds the redundancy CUSUM trigger to Kalman policies |
+
+```powershell
+python -m calibrisk tune --config configs/scenario_ad_default.yaml --seeds 0-19
+```
+
+```powershell
+python experiments/phase3_dev_comparison.py
+```
+
+**Locked test seeds.** Seeds 1000 and above are refused until the protocol is frozen.
+
+## Where to find things
+
+| Path | Contents |
+|---|---|
+| `research/literature_review.md` | Critical review of the mandatory and competing sources, with the access level of each |
+| `research/novelty_matrix.md` | Competitor matrix and the narrowed contribution |
+| `research/problem_formulation.md` | Measurement model, uncertainty budget, risk and decision formulation |
+| `research/hypotheses.md` | H1–H5 with support and contradiction criteria |
+| `research/protocol_v0.1.md` | Draft experimental protocol (not frozen) |
+| `research/dataset_review.md` | Verified public dataset facts |
+| `research/mvp_proposal.md` | Proposed minimum experiment, and the decisions needed |
+| `research/registers/` | Decision, progress, limitations, claim, evidence and experiment registers |
+| `paper/manuscript.md` | Draft manuscript: provisional abstract, introduction, related work |
+
+## Important caveats
+
+- Nothing in this repository is certified.
+- No ISO/IEC 17025 compliance is claimed.
+- Any data labelled synthetic are synthetic.
+
+## Licence
+
+Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

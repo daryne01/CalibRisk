@@ -1,0 +1,115 @@
+# CalibRisk default scenario — SYNTHETIC, anaerobic-digestion-INSPIRED plant.
+# The process equations in calibrisk/simulation/process.py are a documented smooth surrogate,
+# NOT a validated mechanistic model of anaerobic digestion (e.g. not ADM1).
+# All instrument characteristics below are illustrative assumptions, not manufacturer data
+# and not taken from any real calibration certificate.
+name: ad_default
+horizon_days: 730
+pre_days: 365
+heterogeneity: 0.5
+process_change: false
+correlated_reference: false
+adjust_threshold_frac: 0.5
+replace_threshold_frac: 3.0
+u_adj_frac: 0.05
+adjustment_downtime_days: 1.0
+label_interval_days: 7
+label_delay_days: 7
+label_u_rel: 0.02
+downstream_tolerance: 30.0      # Nm3 CH4 / d
+costs:
+  verification: 1.0
+  intermediate_check: 0.2
+  adjustment: 0.5
+  replacement: 5.0
+  downtime_per_day: 1.0
+  inst_violation_per_day: 0.2
+  pred_violation_per_day: 0.2
+instruments:
+  - id: TT-101
+    quantity: digester temperature
+    unit: degC
+    latent: T_dig
+    model_input: T_dig
+    mpe: 0.5
+    resolution: 0.1
+    sigma0: 0.05
+    range_min: 0.0
+    range_max: 60.0
+    criticality: high
+    max_review_interval_days: 365
+    kappa_amb: 0.005
+    time_to_mpe_median_days: 300
+    drift_type: mixed
+    reference_group: temperature
+    u_ref_frac: 0.1
+    ref_delay_days: 0
+  - id: TT-102
+    quantity: digester temperature (redundant)
+    unit: degC
+    latent: T_dig
+    model_input: null
+    mpe: 0.5
+    resolution: 0.1
+    sigma0: 0.05
+    range_min: 0.0
+    range_max: 60.0
+    criticality: low
+    max_review_interval_days: 730
+    kappa_amb: 0.005
+    time_to_mpe_median_days: 300
+    drift_type: mixed
+    reference_group: temperature
+    u_ref_frac: 0.1
+  - id: AT-201
+    quantity: digester pH
+    unit: pH
+    latent: pH
+    model_input: pH
+    mpe: 0.1
+    resolution: 0.01
+    sigma0: 0.01
+    range_min: 0.0
+    range_max: 14.0
+    criticality: high
+    max_review_interval_days: 180
+    kappa_amb: 0.001
+    noise_growth_per_year: 0.5
+    time_to_mpe_median_days: 90
+    drift_type: mixed
+    p_abrupt_per_year: 0.3
+    u_ref_frac: 0.15
+    ref_delay_days: 0
+  - id: FT-301
+    quantity: feed volumetric flow
+    unit: m3/d
+    latent: Q_feed
+    model_input: Q_feed
+    mpe: 2.0
+    resolution: 0.1
+    sigma0: 0.5
+    range_min: 0.0
+    range_max: 300.0
+    criticality: medium
+    max_review_interval_days: 365
+    kappa_amb: 0.02
+    time_to_mpe_median_days: 240
+    drift_type: mixed
+    p_stuck_per_year: 0.05
+    u_ref_frac: 0.2
+  - id: TT-401
+    quantity: ambient temperature
+    unit: degC
+    latent: T_amb
+    model_input: T_amb
+    mpe: 1.0
+    resolution: 0.1
+    sigma0: 0.1
+    range_min: -30.0
+    range_max: 50.0
+    criticality: low
+    max_review_interval_days: 730
+    time_to_mpe_median_days: 365
+    drift_type: linear
+    reference_group: temperature
+    u_ref_frac: 0.1

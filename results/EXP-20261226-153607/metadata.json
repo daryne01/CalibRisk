@@ -1,0 +1,56 @@
+{
+  "experiment_id": "EXP-20261226-153607",
+  "label": "H1 tuning of fixed interval at heterogeneity 0 (dev 0-19)",
+  "seed_set": "dev",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "policies": [
+    "fixed:30",
+    "fixed:45",
+    "fixed:60",
+    "fixed:90",
+    "fixed:120",
+    "fixed:180"
+  ],
+  "models": [
+    "ridge"
+  ],
+  "config_file": "configs/scenario_ad_default.yaml",
+  "config_hash": "93a459659078",
+  "overrides": {
+    "heterogeneity": 0.0
+  },
+  "started_utc": "2026-12-26T15:36:07.885904+00:00",
+  "wall_seconds": 28.61228530004155,
+  "environment": {
+    "calibrisk": "0.1.0",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "pandas": "2.2.0",
+    "sklearn": "1.4.0",
+    "git_commit": null
+  },
+  "status": "development seeds; not hypothesis evidence"
+}

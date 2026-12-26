@@ -1,0 +1,60 @@
+    family model   policy_spec  cost_median  mpe_viol_median  n_verify_median  n_seeds
+     eloss   gbm      eloss:60       148.95            142.0             35.5       20
+     eloss ridge      eloss:90       116.15            117.0             33.0       20
+eloss_inst   gbm    eloss:60:0       139.35            115.5             35.0       20
+eloss_inst ridge    eloss:60:0       101.50            115.5             35.0       20
+     fixed   gbm      fixed:90       171.95            118.0             40.0       20
+     fixed ridge      fixed:60       136.85             80.0             60.0       20
+    icheck   gbm icheck:30:0.7       157.25             56.5             27.5       20
+    icheck ridge icheck:30:0.5       118.85             23.0             44.0       20
+    oracle   gbm     oracle:30       107.70             12.0             22.0       20
+    oracle ridge     oracle:30        63.55             12.5             25.5       20
+     rinst   gbm rinst:0.05:14       152.60             31.0             57.5       20
+     rinst ridge rinst:0.05:14       112.60             31.0             57.5       20
+ staircase   gbm  staircase:90       169.70             64.5             58.0       20
+ staircase ridge  staircase:60       140.05             46.5             71.5       20
+       swh   gbm   swh:0.05:14       160.30             62.0             55.5       20
+       swh ridge   swh:0.05:14       126.65             68.5             57.0       20
+       ttd   gbm        ttd:30       299.45           1025.0             11.5       20
+       ttd ridge        ttd:30       277.10           1025.0             11.5       20
+                  cost_total  mpe_violation_days  pred_violation_days  measurement_induced_rmse  n_verify  n_adjust  n_unnecessary_verify  n_missed_episodes  policy_runtime_s    policy_spec
+model family                                                                                                                                                                                 
+gbm   eloss           176.90               160.0                278.5                     39.07      36.0      21.0                  16.0                3.0             50.76       eloss:60
+      eloss_inst      171.05               123.5                296.5                     40.05      35.5      21.5                  13.0                4.0             34.02     eloss:60:0
+      fixed           197.95               164.5                295.0                     40.71      40.0      19.5                  21.0                4.5              0.00       fixed:90
+      icheck          177.90                98.5                284.5                     39.64      30.0      22.5                   7.0                4.0              0.02  icheck:30:0.7
+      never           679.45              2203.5                451.0                     69.75       0.0       0.0                   0.0               11.0              0.00          never
+      oracle          134.45                 4.5                285.0                     38.47      30.5      24.5                   0.0                2.0              2.06      oracle:30
+      rinst           175.60                21.0                251.0                     35.61      65.5      28.0                  43.5                1.0              1.58  rinst:0.05:14
+      staircase       192.75               121.5                281.5                     39.18      61.5      23.0                  40.5                3.0              0.01   staircase:90
+      swh             191.85                72.5                249.0                     35.10      72.5      26.5                  44.5                2.0              1.58    swh:0.05:14
+      ttd             339.80              1220.0                366.0                     50.54      11.0       8.5                   2.0               11.5              0.09         ttd:30
+ridge eloss           178.75               168.5                136.0                     27.14      34.0      19.0                  15.0                4.0             68.29       eloss:90
+      eloss_inst      143.05               123.5                136.5                     23.87      35.5      21.5                  13.0                4.0             33.51     eloss:60:0
+      fixed           173.75               139.0                132.0                     25.52      60.0      24.0                  38.0                4.0              0.01       fixed:60
+      icheck          155.10                59.0                 84.0                     22.33      42.0      26.0                  18.0                2.5              0.01  icheck:30:0.5
+      never           710.25              2203.5                656.0                    146.95       0.0       0.0                   0.0               11.0              0.00          never
+      oracle           92.30                 6.5                 22.5                     17.05      30.5      25.0                   0.0                2.0              2.00      oracle:30
+      rinst           146.50                21.0                 70.5                     19.64      65.5      28.0                  43.5                1.0              1.39  rinst:0.05:14
+      staircase       159.75                59.0                 83.5                     20.98      75.5      26.5                  47.0                2.5              0.01   staircase:60
+      swh             144.50                65.5                 68.0                     18.79      72.0      26.0                  44.5                1.5              1.35    swh:0.05:14
+      ttd             336.20              1220.0                350.5                     44.09      11.0       8.5                   2.0               11.5              0.09         ttd:30
+model comparator  median_cost_diff_eloss_minus_comparator  ci95_lo  ci95_hi  n_seeds  eloss_better_in_share_of_seeds
+ridge eloss_inst                                     9.15   -1.450   31.100       30                           0.400
+ridge      fixed                                   -20.85  -33.500   -0.169       30                           0.667
+ridge     icheck                                     5.10  -17.550   28.150       30                           0.433
+ridge      never                                  -512.10 -563.850 -484.150       30                           1.000
+ridge     oracle                                    73.25   51.550  105.950       30                           0.000
+ridge      rinst                                    11.25  -10.771   31.200       30                           0.400
+ridge  staircase                                    -3.70  -25.400   17.600       30                           0.500
+ridge        swh                                    -3.15  -10.350   29.000       30                           0.533
+ridge        ttd                                  -174.35 -202.900 -134.300       30                           1.000
+  gbm eloss_inst                                    -3.00   -9.300    8.500       30                           0.633
+  gbm      fixed                                   -31.40  -44.900  -25.300       30                           0.867
+  gbm     icheck                                    -6.40  -20.000    1.350       30                           0.600
+  gbm      never                                  -501.45 -529.650 -467.500       30                           1.000
+  gbm     oracle                                    41.25   22.250   54.600       30                           0.000
+  gbm      rinst                                   -10.55  -21.150    2.350       30                           0.633
+  gbm  staircase                                   -18.05  -30.800   -3.200       30                           0.700
+  gbm        swh                                   -16.35  -28.300   -7.500       30                           0.867
+  gbm        ttd                                  -163.40 -184.600 -147.300       30                           1.000

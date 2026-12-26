@@ -1,0 +1,53 @@
+{
+  "trajectory_policy": "rinst:0.05:14",
+  "by_model": {
+    "gbm": {
+      "auroc_inst_only": 0.6621029421625821,
+      "auroc_inst_plus_pred": 0.6481369030158199,
+      "auroc_gain": {
+        "estimate": -0.0139660391467622,
+        "ci_lo": -0.0403642872139758,
+        "ci_hi": 0.012118812756566726,
+        "n_groups": 15,
+        "n_valid_boot": 10000
+      },
+      "logloss_inst_only": 0.4355020863684086,
+      "logloss_inst_plus_pred": 0.4314696174733102,
+      "spearman_scores": {
+        "estimate": 0.376254927273843,
+        "ci_lo": 0.2925207442807949,
+        "ci_hi": 0.4611054087182238,
+        "n_groups": 15,
+        "n_valid_boot": 10000
+      },
+      "positive_rate_test": 0.8368686868686869,
+      "n_test_rows": 5940,
+      "verdict": "CONTRADICTED"
+    },
+    "ridge": {
+      "auroc_inst_only": 0.646105181422624,
+      "auroc_inst_plus_pred": 0.6717698632164572,
+      "auroc_gain": {
+        "estimate": 0.02566468179383319,
+        "ci_lo": -0.03314355890005305,
+        "ci_hi": 0.08221005752107956,
+        "n_groups": 15,
+        "n_valid_boot": 10000
+      },
+      "logloss_inst_only": 0.5781750982891879,
+      "logloss_inst_plus_pred": 0.5337619710197915,
+      "spearman_scores": {
+        "estimate": 0.3699666403617702,
+        "ci_lo": 0.2683215152440858,
+        "ci_hi": 0.46058537346980477,
+        "n_groups": 15,
+        "n_valid_boot": 10000
+      },
+      "positive_rate_test": 0.2612794612794613,
+      "n_test_rows": 5940,
+      "verdict": "CONTRADICTED"
+    }
+  },
+  "verdict": "CONTRADICTED",
+  "note": "Control condition (homogeneous sensitivities) not run: deviation DV-03."
+}

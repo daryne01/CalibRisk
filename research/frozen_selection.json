@@ -1,0 +1,62 @@
+{
+  "description": "Frozen policy settings for protocol v1.0. Tuned specs: equal-budget tuning (6 points per family) on development seeds 0-19 (results/EXP-20261226-023601). Best baseline per model: lowest MEAN total cost among policies 1-5 on development evaluation seeds 20-49 (results/phase3_dev_comparison). Fixed before any test-seed run.",
+  "tuned": {
+    "gbm": {
+      "eloss": "eloss:60",
+      "eloss_inst": "eloss:60:0",
+      "fixed": "fixed:90",
+      "icheck": "icheck:30:0.7",
+      "oracle": "oracle:30",
+      "rinst": "rinst:0.05:14",
+      "staircase": "staircase:90",
+      "swh": "swh:0.05:14",
+      "ttd": "ttd:30"
+    },
+    "ridge": {
+      "eloss": "eloss:90",
+      "eloss_inst": "eloss:60:0",
+      "fixed": "fixed:60",
+      "icheck": "icheck:30:0.5",
+      "oracle": "oracle:30",
+      "rinst": "rinst:0.05:14",
+      "staircase": "staircase:60",
+      "swh": "swh:0.05:14",
+      "ttd": "ttd:30"
+    }
+  },
+  "baseline_families": [
+    "fixed",
+    "staircase",
+    "icheck",
+    "ttd",
+    "rinst"
+  ],
+  "best_baseline": {
+    "ridge": "rinst",
+    "gbm": "icheck"
+  },
+  "dev_mean_cost_seeds_20_49": {
+    "gbm": {
+      "eloss": 172.71,
+      "eloss_inst": 174.707,
+      "fixed": 208.027,
+      "icheck": 179.367,
+      "oracle": 132.563,
+      "rinst": 185.523,
+      "staircase": 192.313,
+      "swh": 193.39,
+      "ttd": 337.193
+    },
+    "ridge": {
+      "eloss": 167.583,
+      "eloss_inst": 152.127,
+      "fixed": 183.227,
+      "icheck": 158.193,
+      "oracle": 87.62,
+      "rinst": 152.037,
+      "staircase": 165.17,
+      "swh": 159.437,
+      "ttd": 328.733
+    }
+  }
+}

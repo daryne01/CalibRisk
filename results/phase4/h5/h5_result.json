@@ -1,0 +1,57 @@
+{
+  "model": "ridge",
+  "specs": [
+    "eloss:90",
+    "rinst:0.05:14",
+    "fixed:60"
+  ],
+  "pooled_spearman": {
+    "estimate": 0.3417484087164519,
+    "ci_lo": 0.23210494616604138,
+    "ci_hi": 0.449866343419148,
+    "n_groups": 30,
+    "n_valid_boot": 10000
+  },
+  "per_factor_spearman": {
+    "delay": {
+      "estimate": -0.14628238660394327,
+      "ci_lo": -0.3063544996091299,
+      "ci_hi": 0.0,
+      "n_groups": 30,
+      "n_valid_boot": 10000
+    },
+    "ref_bias": {
+      "estimate": 0.0076990729791549094,
+      "ci_lo": -0.18300597597497675,
+      "ci_hi": 0.20028723000137236,
+      "n_groups": 30,
+      "n_valid_boot": 10000
+    },
+    "spacing": {
+      "estimate": 0.15395937424271974,
+      "ci_lo": 0.026472715469400682,
+      "ci_hi": 0.27268024214858916,
+      "n_groups": 30,
+      "n_valid_boot": 10000
+    },
+    "u_ref": {
+      "estimate": 0.37243256179882495,
+      "ci_lo": 0.22532677187427386,
+      "ci_hi": 0.5151203704502675,
+      "n_groups": 30,
+      "n_valid_boot": 10000
+    }
+  },
+  "cells_where_eloss_worse_than_fixed": [
+    {
+      "factor": "spacing",
+      "rank": 1
+    },
+    {
+      "factor": "spacing",
+      "rank": 2
+    }
+  ],
+  "verdict": "CONTRADICTED",
+  "note": "One-factor-at-a-time grid around the default (deviation DV-04 from the full factorial in v0.1)."
+}

@@ -1,0 +1,27 @@
+=== h1 ===
+"INCONCLUSIVE"
+=== h2 ===
+"SUPPORTED (synthetic arm only; UCI arm not run)"
+=== h3 ===
+"CONTRADICTED"
+=== h4 ===
+"INCONCLUSIVE"
+=== h5 ===
+"CONTRADICTED"
+=== h4cost ===
+null
+=== report ===
+{
+  "h1": "INCONCLUSIVE",
+  "h2": "SUPPORTED (synthetic arm only; UCI arm not run)",
+  "h3": "CONTRADICTED",
+  "h4": "INCONCLUSIVE",
+  "h4cost": {
+    "robust": false,
+    "cpred0_no_improvement": {
+      "ridge": true,
+      "gbm": true
+    }
+  },
+  "h5": "CONTRADICTED"
+}

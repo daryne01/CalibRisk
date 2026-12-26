@@ -1,0 +1,211 @@
+{
+  "results": {
+    "gbm|rho=0.5": {
+      "ratio_delta_rmse": {
+        "estimate": Infinity,
+        "ci_lo": 15.498983245392761,
+        "ci_hi": 1604.277678958384,
+        "n_groups": 100,
+        "n_valid_boot": 2132
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 2.1968038277199713,
+        "ci_lo": 2.085154572071877,
+        "ci_hi": 2.309798643367309,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 1.0725262197057368,
+        "T_amb": -0.05697165427708036,
+        "T_dig": 0.3530299346731902,
+        "pH": 2.040501529894963
+      }
+    },
+    "gbm|rho=1.0": {
+      "ratio_delta_rmse": {
+        "estimate": Infinity,
+        "ci_lo": 24.95833676493296,
+        "ci_hi": 2288.855482680257,
+        "n_groups": 100,
+        "n_valid_boot": 2248
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 1.97277476436711,
+        "ci_lo": 1.8441523271810882,
+        "ci_hi": 2.104052813926701,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 3.3149728818874653,
+        "T_amb": -0.09722111307412205,
+        "T_dig": 1.5783530724810313,
+        "pH": 5.356948085505183
+      }
+    },
+    "gbm|rho=2.0": {
+      "ratio_delta_rmse": {
+        "estimate": Infinity,
+        "ci_lo": 33.524004932976766,
+        "ci_hi": 2800.8685062558297,
+        "n_groups": 100,
+        "n_valid_boot": 1570
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 2.0247947097474586,
+        "ci_lo": 1.952044636127034,
+        "ci_hi": 2.1006242708633978,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 11.30939199460163,
+        "T_amb": -0.2219786920950847,
+        "T_dig": 2.485213601602061,
+        "pH": 7.514029762460746
+      }
+    },
+    "rf|rho=0.5": {
+      "ratio_delta_rmse": {
+        "estimate": Infinity,
+        "ci_lo": 35.63932709500661,
+        "ci_hi": 2924.493804604355,
+        "n_groups": 100,
+        "n_valid_boot": 145
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 4.202395517673453,
+        "ci_lo": 3.8636265528023026,
+        "ci_hi": 4.569554143192483,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 1.168007375013586,
+        "T_amb": -0.08712038190860255,
+        "T_dig": 0.3839518016304446,
+        "pH": 1.8156720665684651
+      }
+    },
+    "rf|rho=1.0": {
+      "ratio_delta_rmse": {
+        "estimate": Infinity,
+        "ci_lo": 44.193022686912514,
+        "ci_hi": 5406.231328870126,
+        "n_groups": 100,
+        "n_valid_boot": 638
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 3.528512279457664,
+        "ci_lo": 3.3747522976967264,
+        "ci_hi": 3.88283603322581,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 3.618067566528227,
+        "T_amb": -0.12316195761274379,
+        "T_dig": 1.2961183760474722,
+        "pH": 4.994064709198643
+      }
+    },
+    "rf|rho=2.0": {
+      "ratio_delta_rmse": {
+        "estimate": Infinity,
+        "ci_lo": 47.90274204111471,
+        "ci_hi": 3838.2015277043247,
+        "n_groups": 100,
+        "n_valid_boot": 2013
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 3.8731667307816426,
+        "ci_lo": 3.658504866503242,
+        "ci_hi": 4.098772751333239,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 12.399112629252686,
+        "T_amb": -0.12952802705800473,
+        "T_dig": 2.0573582507335657,
+        "pH": 6.904758395116186
+      }
+    },
+    "ridge|rho=0.5": {
+      "ratio_delta_rmse": {
+        "estimate": Infinity,
+        "ci_lo": 44.907788202385,
+        "ci_hi": 3719.832305304242,
+        "n_groups": 100,
+        "n_valid_boot": 4374
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 19.902298881114156,
+        "ci_lo": 17.15830840460433,
+        "ci_hi": 23.257292919243696,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 1.1150588488023132,
+        "T_amb": -0.0026056040871120702,
+        "T_dig": 1.3954298936791532,
+        "pH": 2.2249228823476823
+      }
+    },
+    "ridge|rho=1.0": {
+      "ratio_delta_rmse": {
+        "estimate": 768.3343817803573,
+        "ci_lo": 83.89151552789447,
+        "ci_hi": 5828.269512140912,
+        "n_groups": 100,
+        "n_valid_boot": 5957
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 19.902298881114163,
+        "ci_lo": 17.158308404604334,
+        "ci_hi": 23.257292919243703,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 3.765115017757625,
+        "T_amb": 0.01172014795109405,
+        "T_dig": 4.688659394381095,
+        "pH": 9.004992630378167
+      }
+    },
+    "ridge|rho=2.0": {
+      "ratio_delta_rmse": {
+        "estimate": 343.21266553875296,
+        "ci_lo": 118.34775195079514,
+        "ci_hi": 4378.23816219827,
+        "n_groups": 100,
+        "n_valid_boot": 8561
+      },
+      "ratio_mean_abs_delta_pred": {
+        "estimate": 19.902298881114252,
+        "ci_lo": 17.15830840460441,
+        "ci_hi": 23.257292919243795,
+        "n_groups": 100,
+        "n_valid_boot": 10000
+      },
+      "mean_delta_rmse_by_feature": {
+        "Q_feed": 12.985127879598075,
+        "T_amb": 0.0911500605614951,
+        "T_dig": 15.233505207145168,
+        "pH": 31.2838552493295
+      }
+    }
+  },
+  "kendall_tau_rank_rho1": {
+    "ridge-gbm": 0.6666666666666669,
+    "ridge-rf": 0.6666666666666669,
+    "gbm-rf": 1.0
+  },
+  "ridge_linear_check_max_rel_error": 3.352463937770224e-11,
+  "verdict_synthetic_arm": "SUPPORTED",
+  "verdict": "SUPPORTED (synthetic arm only; UCI arm not run)",
+  "note": "Pre-registered criterion requires both datasets; the UCI Air Quality arm was not run (dataset download not approved). H2 can therefore be at most partially supported."
+}

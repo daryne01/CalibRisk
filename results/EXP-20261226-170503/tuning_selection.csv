@@ -1,0 +1,15 @@
+family,model,policy_spec,cost_median,mpe_viol_median,n_verify_median,n_seeds
+eloss,gbm,eloss:60,953.2,123.0,40.0,20
+eloss,ridge,eloss:30,252.70000000000002,529.5,48.0,20
+fixed,gbm,fixed:30,901.6000000000001,14.5,120.0,20
+fixed,ridge,fixed:30,278.9,14.5,120.0,20
+icheck,gbm,icheck:14:0.5,904.3500000000001,6.0,70.5,20
+icheck,ridge,icheck:7:0.7,252.85000000000002,3.0,61.0,20
+rinst,gbm,rinst:0.05:30,880.5,18.5,120.0,20
+rinst,ridge,rinst:0.05:30,316.5,18.5,120.0,20
+staircase,gbm,staircase:60,932.2,46.5,71.5,20
+staircase,ridge,staircase:60,328.20000000000005,46.5,71.5,20
+swh,gbm,swh:0.05:14,897.7,62.0,55.5,20
+swh,ridge,swh:0.05:14,274.45000000000005,68.5,57.0,20
+ttd,gbm,ttd:60,1265.3000000000002,970.5,31.5,20
+ttd,ridge,ttd:60,955.9000000000001,970.5,31.5,20

@@ -1,0 +1,2 @@
+family,model,policy_spec,cost_median,mpe_viol_median,n_verify_median,n_seeds
+fixed,ridge,fixed:60,131.54999999999998,69.5,60.0,20

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calibrisk"
+version = "0.1.1"
+description = "Research engine: does downstream ML prediction risk improve instrument verification scheduling?"
+readme = "README.md"
+requires-python = ">=3.10"
+# Licence chosen by the project owner on 2026-12-26 (D-027).
+license = { text = "Apache-2.0" }
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+app = ["streamlit>=1.30", "plotly>=5.18"]
+
+[project.scripts]
+calibrisk = "calibrisk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["calibrisk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:Could not find the number of physical cores:UserWarning"]
