@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Install pinned dependencies
@@ -29,8 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Check manuscript.tex is generated from manuscript.md
@@ -46,3 +46,12 @@ jobs:
         with:
           name: manuscript-pdf
           path: paper/manuscript.pdf
+      - name: Report LaTeX errors as annotations (visible without signing in)
+        if: failure()
+        run: |
+          for f in paper/manuscript.log paper/manuscript.blg; do
+            [ -f "$f" ] || continue
+            grep -n -A3 -E '^!|^l\.[0-9]+|error message' "$f" | head -40 | while IFS= read -r line; do
+              echo "::error file=$f::${line//%/%25}"
+            done
+          done
