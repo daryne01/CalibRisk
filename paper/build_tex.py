@@ -35,7 +35,8 @@ SPECIAL = {"\\": "\\textbackslash{}", "&": "\\&", "%": "\\%", "#": "\\#", "_": "
 
 
 def _esc_text(s: str) -> str:
-    s = re.sub("[" + "".join(SUP) + "]+", lambda m: "$^{" + "".join(SUP[c] for c in m.group()) + "}$", s)
+    # superscripts become placeholders first, so the escaping loop below cannot touch their ^ { }
+    s = re.sub("[" + "".join(SUP) + "]+", lambda m: "\x05" + "".join(SUP[c] for c in m.group()) + "\x06", s)
     out = []
     for ch in s:
         if ch in SPECIAL:
@@ -46,7 +47,8 @@ def _esc_text(s: str) -> str:
             raise ValueError(f"unmapped character {ch!r} (U+{ord(ch):04X})")
         else:
             out.append(ch)
-    return "".join(out).replace("$^{", "\x00").replace("$$", "").replace("\x00", "$^{")
+    # insert the superscripts, then merge adjacent inline-math pieces such as "$\times$$-$"
+    return "".join(out).replace("\x05", "$^{").replace("\x06", "}$").replace("$$", "")
 
 
 def _esc_math(s: str) -> str:

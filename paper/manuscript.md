@@ -349,7 +349,7 @@ only through reference comparisons $z=b(t_m)+v$, with $\operatorname{Var}(v)=u_{
 **Identifiability.** A change in the readings of a single instrument is not attributed to drift. Drift
 is treated as identifiable only from reference comparisons, or from a redundant instrument of the
 same measurand, through a CUSUM on the reading difference. Otherwise the software reports
-INSUFFICIENT_EVIDENCE.
+`INSUFFICIENT_EVIDENCE`.
 
 **Instrument risk.** Over a look-ahead window $W$,
 $R^{inst}_i(d)=\Pr(\lvert b_i(d)\rvert>\mathrm{MPE}_i)$ under the Gaussian predictive distribution.
@@ -409,7 +409,7 @@ $L_{defer}$ is the same calculation for a verification $D$ days later.
 - A causality test confirms that perturbing the latent process after a day $T^*$ leaves every
   decision and observation before $T^*$ unchanged.
 
-### 4.2 Comparison policies implemented so far
+### 4.2 Conventional comparison policies
 
 | Policy | Description |
 |---|---|
@@ -437,8 +437,8 @@ All policies respect a criticality-dependent maximum review interval.
 - It is undeployable and myopic, so it is a strong reference rather than a proven optimum.
 
 **Tuning.** Every family receives the same tuning budget of six grid points, tuned on development
-seeds 0–19. Evaluation uses development seeds 20–49. Test seeds of 1000 and above remain locked
-until the protocol is frozen.
+seeds 0–19. Evaluation uses development seeds 20–49. Test seeds of 1000 and above were used only after
+the protocol was frozen (§5).
 
 ### 4.4 Prediction intervals (implemented, Phase 3)
 
@@ -450,7 +450,7 @@ pre-deployment period:
 - adaptive conformal inference (Gibbs & Candès 2021), updated only when delayed laboratory labels
   are released.
 
-They are used to *monitor* downstream reliability, and are not used as triggers in v0.0.3.
+They are used to *monitor* downstream reliability, and are not used as triggers in this version.
 
 ## 5. Experimental design
 
@@ -501,7 +501,7 @@ data are **synthetic**.
 |---|---|---|
 | H1 Fixed intervals under heterogeneity | **Inconclusive** | test 1000–1099 |
 | H2 Same drift, different downstream impact | **Supported (synthetic arm only; at most partial)** | test 1000–1099 |
-| H3 Complementarity of R_inst and R_pred | **Contradicted** (both models) | development 20–49 |
+| H3 Complementarity of $R^{inst}$ and $R^{pred}$ | **Contradicted** (both models) | development 20–49 |
 | H4 Proposed rule reduces combined cost | **Inconclusive** (ridge contradicted; GBM inconclusive) | test 1000–1099 |
 | H4 robustness to cost ratio | **Not robust** (4 of 10 cells) | test 1000–1049 |
 | H5 Dependence on reference quality | **Contradicted** (correlation in the opposite direction) | test 1000–1029 |
@@ -528,11 +528,11 @@ paired difference, ς = 1 minus ς = 0, over 100 test seeds.
 **Statistic.** The ratio of the largest to the smallest seed-mean ΔRMSE across inputs, for an injected
 bias of +1 MPE.
 
-| Model | Ratio (ρ = 1) | CI lower bound | ΔRMSE by input: pH / T_dig / Q_feed / T_amb |
+| Model | Ratio (ρ = 1) | CI lower bound | ΔRMSE by input: pH / $T_{dig}$ / $Q_{feed}$ / $T_{amb}$ |
 |---|---|---|---|
 | Ridge | 768 | 83.9 | 9.00 / 4.69 / 3.77 / 0.012 |
-| GBM | ∞ (T_amb ΔRMSE < 0) | 25.0 | 5.36 / 1.58 / 3.31 / −0.097 |
-| Random forest | ∞ (T_amb ΔRMSE < 0) | 44.2 | 4.99 / 1.30 / 3.62 / −0.123 |
+| GBM | ∞ ($T_{amb}$ ΔRMSE < 0) | 25.0 | 5.36 / 1.58 / 3.31 / −0.097 |
+| Random forest | ∞ ($T_{amb}$ ΔRMSE < 0) | 44.2 | 4.99 / 1.30 / 3.62 / −0.123 |
 
 **Verdict.** The synthetic-arm criterion (ratio ≥ 2 with CI lower bound > 1 for at least one model) is
 met for all three models at every ρ. Because the pre-registered UCI arm was not run (DV-01), H2 is at
@@ -545,7 +545,7 @@ most **partially supported**.
 
 **Caveats**
 
-- **The heterogeneity is largely built in.** The synthetic scenario gives T_amb almost no influence
+- **The heterogeneity is largely built in.** The synthetic scenario gives $T_{amb}$ almost no influence
   on the target.
 - **CI upper bounds are not meaningful.** Bootstrap resamples with a non-positive minimum (ratio = ∞)
   were dropped before taking quantiles. Only 2–60 % of resamples were finite, depending on the cell.
@@ -559,16 +559,16 @@ most **partially supported**.
 - 5 940 evaluation rows per model.
 - Trajectories under `rinst:0.05:14`.
 
-| Model | AUROC, R_inst only | AUROC, R_inst + R_pred | Gain [95 % CI] | Spearman(R_inst, R_pred) | Target positive rate |
+| Model | AUROC, $R^{inst}$ only | AUROC, $R^{inst}$ + $R^{pred}$ | Gain [95 % CI] | Spearman($R^{inst}$, $R^{pred}$) | Target positive rate |
 |---|---|---|---|---|---|
 | Ridge | 0.646 | 0.672 | +0.026 [−0.033, 0.082] | 0.37 [0.27, 0.46] | 0.26 |
 | GBM | 0.662 | 0.648 | −0.014 [−0.040, 0.012] | 0.38 [0.29, 0.46] | 0.84 |
 
 **Verdict: contradicted for both models.** The AUROC-gain CI includes 0.
 
-- **The two scores are only weakly correlated (Spearman ≈ 0.37),** so R_pred is not a re-scaling of
-  R_inst.
-- **Adding R_pred did not significantly improve discrimination** of attributable downstream
+- **The two scores are only weakly correlated (Spearman ≈ 0.37),** so $R^{pred}$ is not a re-scaling of
+  $R^{inst}$.
+- **Adding $R^{pred}$ did not significantly improve discrimination** of attributable downstream
   exceedances.
 - **Log loss improved slightly** (ridge 0.578 → 0.534; GBM 0.436 → 0.431). This quantity was not
   pre-registered.
@@ -577,15 +577,15 @@ most **partially supported**.
 
 ### 6.4 H4 — expected-loss rule versus the best baseline (primary)
 
-**Setup.** 100 test seeds, frozen settings, cost ratio C_pred/C_inst = 1.
+**Setup.** 100 test seeds, frozen settings, cost ratio $C_{pred}$/$C_{inst}$ = 1.
 
 **Descriptive means per seed**
 
 | Policy | Ridge: total cost | Ridge: MPE-viol. days | Ridge: verifications | GBM: total cost | GBM: MPE-viol. days | GBM: verifications |
 |---|---|---|---|---|---|---|
 | E, expected loss (proposed) | 151.3 | 149.7 | 35.8 | 162.1 | 156.9 | 38.0 |
-| E with C_pred = 0 | 136.6 | 160.6 | 36.0 | 161.9 | 160.6 | 36.0 |
-| R_inst threshold (C) | **138.7** | 36.2 | 72.0 | 172.3 | 36.2 | 72.0 |
+| E with $C_{pred}$ = 0 | 136.6 | 160.6 | 36.0 | 161.9 | 160.6 | 36.0 |
+| $R^{inst}$ threshold (C) | **138.7** | 36.2 | 72.0 | 172.3 | 36.2 | 72.0 |
 | Sensitivity heuristic (D) | 143.9 | 68.1 | 74.7 | 177.2 | 64.9 | 75.0 |
 | Intermediate check | 146.6 | 47.0 | 44.0 | 170.9 | 83.3 | 29.4 |
 | Staircase | 153.8 | 54.0 | 73.3 | 180.1 | 87.8 | 61.8 |
@@ -602,14 +602,14 @@ most **partially supported**.
 | Staircase | −2.5 [−11.1, 6.4], 0.58 | −18.0 [−22.9, −13.1], < 10⁻⁴ |
 | Intermediate check | +4.8 [−3.0, 12.6], 0.46 | **−8.8 [−12.5, −5.0], < 10⁻⁴** (best baseline) |
 | TTD | −158.7 [−172.9, −144.6], < 10⁻⁴ | −164.9 [−176.3, −153.6], < 10⁻⁴ |
-| R_inst threshold | **+12.7 [2.6, 22.2], 0.054** (best baseline) | −10.2 [−15.7, −5.2], < 10⁻⁴ |
+| $R^{inst}$ threshold | **+12.7 [2.6, 22.2], 0.054** (best baseline) | −10.2 [−15.7, −5.2], < 10⁻⁴ |
 | Sensitivity heuristic (D) | +7.5 [−2.5, 16.6], 0.42 | −15.1 [−21.1, −9.6], < 10⁻⁴ |
-| E with C_pred = 0 (not in Holm family) | +14.7 [8.0, 21.6] | +0.2 [−3.6, 3.9] |
+| E with $C_{pred}$ = 0 (not in Holm family) | +14.7 [8.0, 21.6] | +0.2 [−3.6, 3.9] |
 | Oracle (not in Holm family) | +74.5 [66.1, 83.2] | +39.5 [35.6, 43.4] |
 
 **Verdicts**
 
-- **Ridge: contradicted.** E cost more than the best baseline (R_inst threshold), and the CI favours
+- **Ridge: contradicted.** E cost more than the best baseline ($R^{inst}$ threshold), and the CI favours
   the baseline.
 - **GBM: inconclusive.** E was cheaper than the best baseline (intermediate check) with Holm p < 10⁻⁴.
   However, it failed the MPE condition: 156.9 MPE-violation days, against an allowed
@@ -619,7 +619,7 @@ most **partially supported**.
 
 **Isolating the downstream term**
 
-- Under ridge, removing the downstream term (C_pred = 0) **lowered** cost by 14.7.
+- Under ridge, removing the downstream term ($C_{pred}$ = 0) **lowered** cost by 14.7.
 - Under GBM it made no detectable difference.
 - The GBM advantage of E over the conventional baselines therefore cannot be attributed to the
   downstream-risk term.
@@ -629,7 +629,7 @@ most **partially supported**.
 **Setup.** At each cost ratio, families 1–5, D and E were re-tuned on development seeds 0–19 and
 evaluated on test seeds 1000–1049. The best baseline is re-chosen per cell.
 
-| C_pred / C_inst | Ridge: E − best [95 % CI] (best) | GBM: E − best [95 % CI] (best) |
+| $C_{pred}$ / $C_{inst}$ | Ridge: E − best [95 % CI] (best) | GBM: E − best [95 % CI] (best) |
 |---|---|---|
 | 0 | +2.6 [−4.9, 11.3] (icheck) | +2.6 [−4.9, 11.3] (icheck) |
 | 0.25 | −14.5 [−19.4, −9.7] (rinst) | −12.2 [−16.1, −8.3] (icheck) |
@@ -640,7 +640,7 @@ evaluated on test seeds 1000–1049. The best baseline is re-chosen per cell.
 **Robustness.** E had the lower mean cost in **4 of 10** cells, below the 70 % threshold, so the
 result is **not robust**.
 
-**Sanity check (passed).** At ratio 0, E against the re-tuned R_inst policy gave −2.3 [−9.4, 5.5]. The
+**Sanity check (passed).** At ratio 0, E against the re-tuned $R^{inst}$ policy gave −2.3 [−9.4, 5.5]. The
 upper bound is ≥ 0, so E shows no improvement when the downstream cost is zero.
 
 - Ridge and GBM cells are identical at ratio 0, as expected: no policy then depends on the downstream
@@ -650,15 +650,15 @@ upper bound is ≥ 0, so E shows no improvement when the downstream cost is zero
 ### 6.6 H5 — dependence on reference quality and availability
 
 **Setup.** Ridge, 30 test seeds, frozen settings (not re-tuned per cell). Relative advantage =
-(J_best − J_E)/J_best, where J_best is the R_inst threshold policy. The table gives cell means of total
+($J_{best}$ − $J_E$)/$J_{best}$, where $J_{best}$ is the $R^{inst}$ threshold policy. The table gives cell means of total
 cost.
 
-| Cell | J_E | J_best (R_inst) | J_fixed:60 | Relative advantage |
+| Cell | $J_E$ | $J_{best}$ ($R^{inst}$) | $J_{\mathrm{fixed:60}}$ | Relative advantage |
 |---|---|---|---|---|
 | Default | 134.5 | 125.5 | 145.2 | −0.039 |
-| u_ref/MPE = 0.05 | 135.7 | 123.1 | 141.8 | −0.079 |
-| u_ref/MPE = 0.25 | 142.0 | 138.0 | 153.4 | −0.018 |
-| u_ref/MPE = 0.5 | 198.9 | 242.4 | 221.0 | +0.172 |
+| $u_{ref}$/MPE = 0.05 | 135.7 | 123.1 | 141.8 | −0.079 |
+| $u_{ref}$/MPE = 0.25 | 142.0 | 138.0 | 153.4 | −0.018 |
+| $u_{ref}$/MPE = 0.5 | 198.9 | 242.4 | 221.0 | +0.172 |
 | Reference bias 0.25 MPE | 156.2 | 149.8 | 159.4 | −0.056 |
 | Minimum spacing 7 d | 148.9 | 302.3 | 145.2 | +0.400 |
 | Minimum spacing 30 d | 181.3 | 467.4 | 145.2 | +0.623 |
@@ -672,14 +672,14 @@ advantage was **+0.34 [0.23, 0.45]**, the opposite sign to the hypothesis.
 
 | Factor | Spearman [95 % CI] |
 |---|---|
-| u_ref | +0.37 [0.23, 0.52] |
+| $u_{ref}$ | +0.37 [0.23, 0.52] |
 | Spacing | +0.15 [0.03, 0.27] |
 | Reference bias | +0.01 [−0.18, 0.20] |
 | Delay | −0.15 [−0.31, 0.00] |
 
 **Where E was worse than fixed:60.** At minimum spacings of 7 d and 30 d.
 
-**Reading the advantage.** The positive correlation comes mainly from the R_inst threshold policy
+**Reading the advantage.** The positive correlation comes mainly from the $R^{inst}$ threshold policy
 degrading sharply, at its frozen settings, when reference checks are scarce or very uncertain. E did
 not improve in those cells. Because settings were not re-tuned per cell (DV-04), this measures
 robustness of the frozen settings, not of the policy families.
@@ -709,7 +709,7 @@ non-conformity regardless of cost.
 **Possible reasons the downstream term did not help.** These are post-hoc and untested; they are
 hypotheses for future work, not findings.
 
-- The linearised R_pred may misrepresent a non-linear model.
+- The linearised $R^{pred}$ may misrepresent a non-linear model.
 - Under GBM, downstream exceedances were dominated by model error rather than measurement error.
   Every policy, including the oracle, had about 250–300 prediction-violation days, so the
   verification decision had little leverage on that component.
@@ -773,7 +773,7 @@ unequal downstream effects in the scenario, but the implemented rule did not exp
 [To be completed truthfully by the author.]
 
 - **Data availability:** [public datasets cited; synthetic generator and seeds in repository]
-- **Code availability:** [repository not yet published; publication only with author approval]
+- **Code availability:** source code, configuration, protocol lock and results are at https://github.com/daryne01/CalibRisk (Apache-2.0).
 - **Funding:** [author to state; none assumed]
 - **Conflicts of interest:** [author to state]
 - **Author contributions:** [author to state]
