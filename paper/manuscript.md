@@ -568,7 +568,7 @@ most **partially supported**.
 
 - **The two scores are only weakly correlated (Spearman ≈ 0.37),** so $R^{pred}$ is not a re-scaling of
   $R^{inst}$.
-- **Adding $R^{pred}$ did not significantly improve discrimination** of attributable downstream
+- **Adding** $R^{pred}$ **did not significantly improve discrimination** of attributable downstream
   exceedances.
 - **Log loss improved slightly** (ridge 0.578 → 0.534; GBM 0.436 → 0.431). This quantity was not
   pre-registered.
