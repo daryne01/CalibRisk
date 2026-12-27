@@ -225,8 +225,44 @@ uncertainty-aware baselines, and under which conditions it does not.
 
 ### 2.6 Positioning
 
-Table 1 (from `research/novelty_matrix.md`; to be typeset) compares the closest works on twelve
-capabilities. CalibRisk's intended distinguishing elements are:
+Table 1 compares the closest works on twelve capabilities. It is condensed from
+`research/novelty_matrix.md`, which gives the qualifications behind each mark. Marks for other works
+reflect only the access level obtained (FULL, PARTIAL, ABSTRACT or METADATA). For CalibRisk, a mark
+means the capability is implemented in this study. It does not mean the capability improved results:
+see §6.
+
+**Table 1.** Capabilities addressed by the closest works. ● addressed explicitly; ◐ addressed partly
+or implicitly; ○ not addressed; ? not verifiable at the access level obtained.
+
+- C1 GUM-style uncertainty; C2 drift estimate with uncertainty; C3 verification-timing decision;
+  C4 explicit cost or risk formulation; C5 propagation through a downstream ML model.
+- C6 downstream risk used in the decision; C7 separate verification, adjustment and replacement;
+  C8 reference uncertainty or delay; C9 closed-loop evaluation over repeated seeds.
+- C10 prediction-interval coverage under shift; C11 process change vs drift identifiability;
+  C12 open code or data.
+
+| Source (access) | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 | C10 | C11 | C12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ILAC-G24 / OIML D 10, 2022 (FULL) | ◐ | ◐ | ● | ◐ | ○ | ○ | ◐ | ◐ | ○ | ○ | ○ | n/a |
+| Thompson 2024 (PARTIAL) | ● | ○ | ○ | ○ | ● | ○ | ○ | ○ | ○ | ○ | ○ | ? |
+| Thompson 2025 (ABSTRACT) | ● | ○ | ○ | ○ | ● | ○ | ○ | ? | ○ | ○ | ○ | ? |
+| Huber et al. 2025 (ABSTRACT) | ● | ○ | ○ | ○ | ◐ | ○ | ○ | ◐ | ○ | ○ | ○ | ? |
+| Dorst et al. 2022 (ABSTRACT) | ● | ? | ○ | ○ | ◐ | ○ | ○ | ? | ○ | ○ | ○ | ? |
+| Gibbs & Candès 2021 (PARTIAL) | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ | ● |
+| Windmann et al. 2026 (PARTIAL) | ○ | ○ | ○ | ○ | ● | ○ | ○ | ○ | ◐ | ○ | ○ | ● |
+| Tancev 2021 (PARTIAL) | ◐ | ● | ● | ○ | ○ | ○ | ○ | ◐ | ◐ | ○ | ◐ | ? |
+| Sayghe 2026 (ABSTRACT) | ? | ● | ○ | ? | ○ | ○ | ? | ? | ? | ○ | ○ | ? |
+| Janatyan et al. 2025 (METADATA) | ? | ? | ● | ● | ? | ? | ? | ? | ? | ? | ? | ? |
+| Parthasarathy et al. 2026 (FULL) | ○ | ● | ● | ● | ○ | ○ | ○ | ○ | ◐ | ○ | ○ | ◐ |
+| Kondeti et al. 2026 (FULL) | ● | ◐ | ● | ● | ○ | ○ | ◐ | ◐ | ○ | ◐ | ○ | ○ |
+| D'Elia et al. 2024 (ABSTRACT) | ● | ◐ | ◐ | ○ | ○ | ○ | ○ | ? | ? | ○ | ? | ? |
+| Lee & Lee 2026 (ABSTRACT) | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ | ? |
+| Smith et al. 2023 (ABSTRACT) | ◐ | ◐ | ○ | ○ | ○ | ○ | ○ | ● | ○ | ○ | ● | ? |
+| CalibRisk (this study) | ● | ● | ● | ● | ● | ● | ● | ● | ● | ◐ | ◐ | ● |
+
+CalibRisk's C10 is partial because the intervals are only used for monitoring (§4.4), and C11 is
+partial because drift is identified only through reference checks or a redundant instrument (§3.5).
+The elements not found in the reviewed works are:
 
 - (i) a downstream-risk term derived from the error posterior and the deployed model;
 - (ii) its separation from MPE risk inside an explicit loss under interval constraints;

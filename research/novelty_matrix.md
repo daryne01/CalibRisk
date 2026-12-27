@@ -1,6 +1,6 @@
 # CalibRisk — Competitor and novelty matrix
 
-**Version:** 0.1 · 2026-12-26
+**Version:** 0.2 · 2026-12-27 (CalibRisk row revised to implemented capabilities; a mark does not mean the capability improved results)
 
 ## How to read the matrix
 
@@ -51,7 +51,7 @@ Access levels are given in `literature_review.md`.
 | D'Elia 2024 (ABSTRACT) | ● (REU) | ◐ | ◐ (model update trigger) | ○ | ○ | ○ | ○ | ? | ? | ○ | ? | ? |
 | Lee & Lee 2026 (ABSTRACT) | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ● | ○ | ? |
 | Smith 2023 (ABSTRACT) | ◐ | ◐ | ○ | ○ | ○ | ○ | ○ | ● | ○ | ○ | ● | ? |
-| **CalibRisk (proposed)** | ● | ● | ● | ● | ● | ● | ● | ● | ● | ● | ◐ (flag plus redundancy or reference) | ● |
+| **CalibRisk (this study)** | ● | ● | ● | ● | ● | ● | ● | ● | ● | ◐ (intervals used for monitoring only, §4.4 of the manuscript) | ◐ (flag plus redundancy or reference) | ● (public repository) |
 
 ## Overlap assessment and required scope change
 

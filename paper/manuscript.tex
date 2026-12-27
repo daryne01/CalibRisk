@@ -5,6 +5,7 @@
 \usepackage{lmodern,textcomp}
 \usepackage[margin=2.3cm]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage[nointegrals]{wasysym}
 \usepackage{booktabs,tabularx,array}
 \usepackage[numbers]{natbib}
 \usepackage{enumitem}
@@ -214,7 +215,41 @@
 
 \subsection*{2.6 Positioning}
 \addcontentsline{toc}{subsection}{2.6 Positioning}
-Table 1 (from \texttt{research/\allowbreak{}novelty\_matrix.md}; to be typeset) compares the closest works on twelve capabilities. CalibRisk's intended distinguishing elements are:
+Table 1 compares the closest works on twelve capabilities. It is condensed from \texttt{research/\allowbreak{}novelty\_matrix.md}, which gives the qualifications behind each mark. Marks for other works reflect only the access level obtained (FULL, PARTIAL, ABSTRACT or METADATA). For CalibRisk, a mark means the capability is implemented in this study. It does not mean the capability improved results: see \S{}6.
+
+\textbf{Table 1.} Capabilities addressed by the closest works. \CIRCLE{} addressed explicitly; \LEFTcircle{} addressed partly or implicitly; \Circle{} not addressed; ? not verifiable at the access level obtained.
+
+\begin{itemize}
+\item C1 GUM-style uncertainty; C2 drift estimate with uncertainty; C3 verification-timing decision; C4 explicit cost or risk formulation; C5 propagation through a downstream ML model.
+\item C6 downstream risk used in the decision; C7 separate verification, adjustment and replacement; C8 reference uncertainty or delay; C9 closed-loop evaluation over repeated seeds.
+\item C10 prediction-interval coverage under shift; C11 process change vs drift identifiability; C12 open code or data.
+\end{itemize}
+
+\begin{table}[htbp]\centering\footnotesize
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xcccccccccccc}
+\toprule
+Source (access) & C1 & C2 & C3 & C4 & C5 & C6 & C7 & C8 & C9 & C10 & C11 & C12 \\
+\midrule
+ILAC-G24 / OIML D 10, 2022 (FULL) & \LEFTcircle{} & \LEFTcircle{} & \CIRCLE{} & \LEFTcircle{} & \Circle{} & \Circle{} & \LEFTcircle{} & \LEFTcircle{} & \Circle{} & \Circle{} & \Circle{} & n/a \\
+Thompson 2024 (PARTIAL) & \CIRCLE{} & \Circle{} & \Circle{} & \Circle{} & \CIRCLE{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & ? \\
+Thompson 2025 (ABSTRACT) & \CIRCLE{} & \Circle{} & \Circle{} & \Circle{} & \CIRCLE{} & \Circle{} & \Circle{} & ? & \Circle{} & \Circle{} & \Circle{} & ? \\
+Huber et al. 2025 (ABSTRACT) & \CIRCLE{} & \Circle{} & \Circle{} & \Circle{} & \LEFTcircle{} & \Circle{} & \Circle{} & \LEFTcircle{} & \Circle{} & \Circle{} & \Circle{} & ? \\
+Dorst et al. 2022 (ABSTRACT) & \CIRCLE{} & ? & \Circle{} & \Circle{} & \LEFTcircle{} & \Circle{} & \Circle{} & ? & \Circle{} & \Circle{} & \Circle{} & ? \\
+Gibbs \& Cand\`{e}s 2021 (PARTIAL) & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \CIRCLE{} & \Circle{} & \CIRCLE{} \\
+Windmann et al. 2026 (PARTIAL) & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \CIRCLE{} & \Circle{} & \Circle{} & \Circle{} & \LEFTcircle{} & \Circle{} & \Circle{} & \CIRCLE{} \\
+Tancev 2021 (PARTIAL) & \LEFTcircle{} & \CIRCLE{} & \CIRCLE{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \LEFTcircle{} & \LEFTcircle{} & \Circle{} & \LEFTcircle{} & ? \\
+Sayghe 2026 (ABSTRACT) & ? & \CIRCLE{} & \Circle{} & ? & \Circle{} & \Circle{} & ? & ? & ? & \Circle{} & \Circle{} & ? \\
+Janatyan et al. 2025 (METADATA) & ? & ? & \CIRCLE{} & \CIRCLE{} & ? & ? & ? & ? & ? & ? & ? & ? \\
+Parthasarathy et al. 2026 (FULL) & \Circle{} & \CIRCLE{} & \CIRCLE{} & \CIRCLE{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \LEFTcircle{} & \Circle{} & \Circle{} & \LEFTcircle{} \\
+Kondeti et al. 2026 (FULL) & \CIRCLE{} & \LEFTcircle{} & \CIRCLE{} & \CIRCLE{} & \Circle{} & \Circle{} & \LEFTcircle{} & \LEFTcircle{} & \Circle{} & \LEFTcircle{} & \Circle{} & \Circle{} \\
+D'Elia et al. 2024 (ABSTRACT) & \CIRCLE{} & \LEFTcircle{} & \LEFTcircle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & ? & ? & \Circle{} & ? & ? \\
+Lee \& Lee 2026 (ABSTRACT) & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \CIRCLE{} & \Circle{} & ? \\
+Smith et al. 2023 (ABSTRACT) & \LEFTcircle{} & \LEFTcircle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \Circle{} & \CIRCLE{} & \Circle{} & \Circle{} & \CIRCLE{} & ? \\
+CalibRisk (this study) & \CIRCLE{} & \CIRCLE{} & \CIRCLE{} & \CIRCLE{} & \CIRCLE{} & \CIRCLE{} & \CIRCLE{} & \CIRCLE{} & \CIRCLE{} & \LEFTcircle{} & \LEFTcircle{} & \CIRCLE{} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+CalibRisk's C10 is partial because the intervals are only used for monitoring (\S{}4.4), and C11 is partial because drift is identified only through reference checks or a redundant instrument (\S{}3.5). The elements not found in the reviewed works are:
 
 \begin{itemize}
 \item (i) a downstream-risk term derived from the error posterior and the deployed model;
